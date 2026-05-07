@@ -1,0 +1,113 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* Main App */
+.app {
+  max-width: 400px;
+  margin: auto;
+  padding: 20px;
+  color: white;
+}
+
+/* Header */
+.header h2 {
+  margin: 0;
+}
+
+/* Balance Card */
+.balance-card {
+  background: rgba(255,255,255,0.15);
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  margin: 20px 0;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.5s ease;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  gap: 10px;
+}
+
+.card {
+  flex: 1;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.income {
+  background: #00c6ff;
+}
+
+.expense {
+  background: #ff6a6a;
+}
+
+/* List */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: rgba(255,255,255,0.1);
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Floating Button */
+.fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #00c6ff;
+  border: none;
+  color: white;
+  font-size: 24px;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  bottom: -300px;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 20px;
+  border-radius: 20px 20px 0 0;
+  transition: 0.3s;
+}
+
+.popup.active {
+  bottom: 0;
+}
+
+.popup input, .popup select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+.popup button {
+  width: 100%;
+  padding: 10px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+
+/* Animation */
+@

@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SpendLog Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7ff;
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+
+    width:260px;
+    background:linear-gradient(180deg,#5b4bff,#7c3aed);
+
+    color:white;
+
+    padding:30px 20px;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    box-shadow:0 10px 40px rgba(0,0,0,0.15);
+
+}
+
+.logo{
+
+    font-size:28px;
+    font-weight:700;
+
+}
+
+.menu{
+
+    margin-top:50px;
+
+}
+
+.menu-item{
+
+    padding:15px 20px;
+
+    margin-top:15px;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+.menu-item:hover{
+
+    background:rgba(255,255,255,0.15);
+
+}
+
+.active{
+
+    background:white;
+    color:#5b4bff;
+    font-weight:600;
+
+}
+
+/* MAIN */
+
+.main{
+
+    flex:1;
+
+    padding:30px;
+
+}
+
+/* TOP */
+
+.top{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+}
+
+.top h1{
+
+    color:#111827;
+
+}
+
+
+
+/* SUMMARY CARDS */
+
+.cards{
+
+    margin-top:40px;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+}
+
+.card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.06);
+
+    transition:0.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.icon{
+
+    width:60px;
+    height:60px;
+
+    border-radius:18px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+    font-size:24px;
+
+}
+
+.green{
+    background:#14c38e;
+}
+
+.red{
+    background:#ff5c7a;
+}
+
+.blue{
+    background:#4c7dff;
+}
+
+.orange{
+    background:#ff9f43;
+}
+
+.card h2{
+
+    margin-top:20px;
+    color:#111827;
+
+}
+
+.card p{
+
+    margin-top:10px;
+    color:#6b7280;
+
+}
+
+/* ACTIONS */
+
+.actions{
+
+    margin-top:40px;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+}
+
+.action-card{
+
+    padding:25px;
+
+    border-radius:25px;
+
+    color:white;
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+
+}
+
+.income-bg{
+    background:linear-gradient(135deg,#14c38e,#0f9f6e);
+}
+
+.expense-bg{
+    background:linear-gradient(135deg,#ff5c7a,#ff2d55);
+}
+
+.saving-bg{
+    background:linear-gradient(135deg,#4c7dff,#2357ff);
+}
+
+.other-bg{
+    background:linear-gradient(135deg,#ff9f43,#ff7b00);
+}
+
+.action-card button{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:20px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:white;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+}
+
+/* TRANSACTIONS */
+
+.transactions{
+
+    margin-top:50px;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:30px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+
+}
+
+.transactions h2{
+
+    color:#111827;
+
+    margin-bottom:20px;
+
+}
+
+.transaction{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 0;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.left{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+}
+
+.circle{
+
+    width:50px;
+    height:50px;
+
+    border-radius:15px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+    font-size:20px;
+
+}
+
+.plus{
+    color:#14c38e;
+}
+
+.minus{
+    color:#ff2d55;
+}
+
+.delete-btn{
+
+    margin-left:15px;
+
+    padding:7px 12px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#ff2d55;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+/* ANALYTICS */
+
+.analytics{
+
+    margin-top:40px;
+
+    display:none;
+
+}
+
+/* REPORT */
+
+.report{
+
+    margin-top:40px;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:30px;
+
+    display:none;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+
+}
+
+/* POPUP */
+
+.popup{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.5);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+}
+
+.popup-box{
+
+    width:400px;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:30px;
+
+}
+
+.popup-box h2{
+
+    margin-bottom:20px;
+
+}
+
+.popup-box input{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:15px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#f3f4f6;
+
+    outline:none;
+
+}
+
+.popup-box button{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:15px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+}
+
+.add-btn{
+
+    background:#5b4bff;
+
+    color:white;
+
+}
+
+.cancel-btn{
+
+    background:#ddd;
+
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+
+    body{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    .cards{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .actions{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .actions{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div>
+
+        <div class="logo">
+            💰 SpendLog
+        </div>
+
+        <div class="menu">
+
+            <div class="menu-item active"
+            onclick="showDashboard()">
+                🏠 Dashboard
+            </div>
+
+            <div class="menu-item"
+            onclick="scrollTransactions()">
+                💳 Transactions
+            </div>
+
+            <div class="menu-item"
+            onclick="openAnalytics()">
+                📊 Analytics
+            </div>
+
+            <div class="menu-item"
+            onclick="showReport()">
+                📈 Reports
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="menu-item"
+    onclick="window.location.href='landing.html'">
+
+        ⬅ Back To Home
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <!-- TOP -->
+
+    <div class="top">
+
+        <div>
+
+            <h1>
+                Welcome Back 👋
+            </h1>
+
+            <p style="color:#6b7280;margin-top:5px;">
+                Manage your finances smartly
+            </p>
+
+        </div>
+
+        <div class="profile">
+
+            
+
+        </div>
+
+    </div>
+
+    <!-- SUMMARY -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon green">₹</div>
+
+            <h2 id="incomeAmount">
+                ₹0
+            </h2>
+
+            <p>Total Income</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon red">💸</div>
+
+            <h2 id="expenseAmount">
+                ₹0
+            </h2>
+
+            <p>Total Expense</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon blue">💰</div>
+
+            <h2 id="savingAmount">
+                ₹0
+            </h2>
+
+            <p>Total Savings</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon orange">📊</div>
+
+            <h2 id="balanceAmount">
+                ₹0
+            </h2>
+
+            <p>Balance</p>
+
+        </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+
+    <div class="actions">
+
+        <div class="action-card income-bg">
+
+            <h3>Add Monthly Income</h3>
+
+            <button onclick="openPopup('income')">
+                Add Income
+            </button>
+
+        </div>
+
+        <div class="action-card other-bg">
+
+            <h3>Add Other Income</h3>
+
+            <button onclick="openPopup('income')">
+                Add
+            </button>
+
+        </div>
+
+        <div class="action-card expense-bg">
+
+            <h3>Add Expense</h3>
+
+            <button onclick="openPopup('expense')">
+                Add Expense
+            </button>
+
+        </div>
+
+        <div class="action-card saving-bg">
+
+            <h3>Add Savings</h3>
+
+            <button onclick="openPopup('saving')">
+                Add Saving
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- TRANSACTIONS -->
+
+    <div class="transactions">
+
+        <h2>Recent Transactions</h2>
+
+        <div id="list">
+
+            <p>No Transactions Yet</p>
+
+        </div>
+
+    </div>
+
+    <!-- ANALYTICS -->
+
+    <div class="transactions analytics"
+    id="analyticsSection">
+
+        <h2>📊 Financial Analytics</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h2 id="analyticsIncome">
+                    ₹0
+                </h2>
+
+                <p>Total Income</p>
+
+            </div>
+
+            <div class="card">
+
+                <h2 id="analyticsExpense">
+                    ₹0
+                </h2>
+
+                <p>Total Expense</p>
+
+            </div>
+
+            <div class="card">
+
+                <h2 id="analyticsSaving">
+                    ₹0
+                </h2>
+
+                <p>Total Savings</p>
+
+            </div>
+
+            <div class="card">
+
+                <h2 id="analyticsBalance">
+                    ₹0
+                </h2>
+
+                <p>Net Balance</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REPORT -->
+
+    <div class="report"
+    id="reportSection">
+
+        <h2>📈 Financial Report</h2>
+
+        <p style="
+        margin-top:20px;
+        color:#6b7280;
+        line-height:1.9;
+        ">
+
+        SpendLog helps users manage their
+        financial activities efficiently.
+
+        <br><br>
+
+        Users can add income, expenses,
+        and savings dynamically.
+
+        <br><br>
+
+        Real-time calculations and analytics
+        help users monitor spending habits.
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- POPUP -->
+
+<div class="popup"
+id="popup">
+
+    <div class="popup-box">
+
+        <h2 id="popupTitle"></h2>
+
+        <input type="text"
+        id="text"
+        placeholder="Enter Title">
+
+        <input type="number"
+        id="amount"
+        placeholder="Enter Amount">
+
+        <button class="add-btn"
+        onclick="addData()">
+
+            Add Transaction
+
+        </button>
+
+        <button class="cancel-btn"
+        onclick="closePopup()">
+
+            Cancel
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentType = "";
+
+let transactions =
+JSON.parse(localStorage.getItem(
+    "transactions"
+)) || [];
+
+/* POPUP */
+
+function openPopup(type){
+
+    currentType = type;
+
+    document.getElementById(
+        "popup"
+    ).style.display = "flex";
+
+    document.getElementById(
+        "popupTitle"
+    ).innerText = "Add " + type;
+
+}
+
+function closePopup(){
+
+    document.getElementById(
+        "popup"
+    ).style.display = "none";
+
+}
+
+/* ADD */
+
+function addData(){
+
+    const text =
+    document.getElementById(
+        "text"
+    ).value;
+
+    const amount =
+    Number(
+        document.getElementById(
+            "amount"
+        ).value
+    );
+
+    if(text === "" || amount <= 0){
+
+        alert("Please fill all fields");
+
+        return;
+
+    }
+
+    const newTransaction = {
+
+        id: Date.now(),
+
+        text,
+        amount,
+        type: currentType
+
+    };
+
+    transactions.push(newTransaction);
+
+    localStorage.setItem(
+        "transactions",
+        JSON.stringify(transactions)
+    );
+
+    document.getElementById("text").value = "";
+    document.getElementById("amount").value = "";
+
+    closePopup();
+
+    loadData();
+
+}
+
+/* LOAD */
+
+function loadData(){
+
+    const list =
+    document.getElementById("list");
+
+    list.innerHTML = "";
+
+    let income = 0;
+    let expense = 0;
+    let saving = 0;
+
+    if(transactions.length === 0){
+
+        list.innerHTML =
+        "<p>No Transactions Yet</p>";
+
+    }
+
+    transactions.forEach(item=>{
+
+        if(item.type === "income"){
+
+            income += Number(item.amount);
+
+        }
+
+        else if(item.type === "expense"){
+
+            expense += Number(item.amount);
+
+        }
+
+        else if(item.type === "saving"){
+
+            saving += Number(item.amount);
+
+        }
+
+        let sign = "+";
+        let className = "plus";
+        let icon = "₹";
+        let bg = "#14c38e";
+
+        if(item.type === "expense"){
+
+            sign = "-";
+            className = "minus";
+            icon = "💸";
+            bg = "#ff2d55";
+
+        }
+
+        if(item.type === "saving"){
+
+            icon = "💰";
+            bg = "#4c7dff";
+
+        }
+
+        const div =
+        document.createElement("div");
+
+        div.className = "transaction";
+
+        div.innerHTML = `
+
+            <div class="left">
+
+                <div class="circle"
+                style="background:${bg}">
+                    ${icon}
+                </div>
+
+                <div>
+
+                    <h4>${item.text}</h4>
+
+                    <p style="color:#6b7280;">
+                        ${item.type}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <span class="${className}">
+                    ${sign} ₹${item.amount}
+                </span>
+
+                <button class="delete-btn"
+                onclick="deleteItem(${item.id})">
+
+                    X
+
+                </button>
+
+            </div>
+
+        `;
+
+        list.appendChild(div);
+
+    });
+
+    const balance = income - expense;
+
+    /* UPDATE DASHBOARD */
+
+    document.getElementById(
+        "incomeAmount"
+    ).innerText = "₹" + income;
+
+    document.getElementById(
+        "expenseAmount"
+    ).innerText = "₹" + expense;
+
+    document.getElementById(
+        "savingAmount"
+    ).innerText = "₹" + saving;
+
+    document.getElementById(
+        "balanceAmount"
+    ).innerText = "₹" + balance;
+
+    /* UPDATE ANALYTICS */
+
+    document.getElementById(
+        "analyticsIncome"
+    ).innerText = "₹" + income;
+
+    document.getElementById(
+        "analyticsExpense"
+    ).innerText = "₹" + expense;
+
+    document.getElementById(
+        "analyticsSaving"
+    ).innerText = "₹" + saving;
+
+    document.getElementById(
+        "analyticsBalance"
+    ).innerText = "₹" + balance;
+
+    /* UPDATE LANDING PAGE DATA */
+
+    localStorage.setItem(
+        "income",
+        income
+    );
+
+    localStorage.setItem(
+        "expense",
+        expense
+    );
+
+    localStorage.setItem(
+        "saving",
+        saving
+    );
+
+    localStorage.setItem(
+        "balance",
+        balance
+    );
+
+}
+
+/* DELETE */
+
+function deleteItem(id){
+
+    transactions =
+    transactions.filter(
+        item=>item.id !== id
+    );
+
+    localStorage.setItem(
+        "transactions",
+        JSON.stringify(transactions)
+    );
+
+    loadData();
+
+}
+
+/* SIDEBAR */
+
+function showDashboard(){
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+function scrollTransactions(){
+
+    document.querySelector(
+        ".transactions"
+    ).scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+function openAnalytics(){
+
+    const analytics =
+    document.getElementById(
+        "analyticsSection"
+    );
+
+    analytics.style.display =
+    analytics.style.display === "block"
+    ? "none"
+    : "block";
+
+}
+
+function showReport(){
+
+    const report =
+    document.getElementById(
+        "reportSection"
+    );
+
+    report.style.display =
+    report.style.display === "block"
+    ? "none"
+    : "block";
+
+}
+
+/* INITIAL */
+
+loadData();
+
+</script>
+
+</body>
+</html>
